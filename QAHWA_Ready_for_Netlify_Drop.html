@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QAHWA | Slow Moments, Big Idea</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            qahwa: {
+              cream: '#FAF7F2',
+              beige: '#EFE4DA',
+              roast: '#702D16',
+              roastDark: '#56210F',
+              blush: '#F3B7B8',
+              blushLight: '#F9D6D7',
+            }
+          },
+          fontFamily: {
+            serif: ['"Libre Baskerville"', '"Lora"', 'Georgia', 'serif'],
+            lora: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .home-wave-pattern {
+      background-color: #FAF7F2;
+      background-image:
+        radial-gradient(circle at 100% 150%, #FAF7F2 24%, #F3EFE9 25%, #F3EFE9 28%, #FAF7F2 29%, #FAF7F2 36%, #F3EFE9 36%, #F3EFE9 40%, transparent 40%, transparent),
+        radial-gradient(circle at 0 150%, #FAF7F2 24%, #F3EFE9 25%, #F3EFE9 28%, #FAF7F2 29%, #FAF7F2 36%, #F3EFE9 36%, #F3EFE9 40%, transparent 40%, transparent),
+        radial-gradient(circle at 50% 100%, #F3EFE9 10%, #FAF7F2 11%, #FAF7F2 23%, #F3EFE9 24%, #F3EFE9 30%, #FAF7F2 31%, #FAF7F2 43%, #F3EFE9 44%, #F3EFE9 50%, #FAF7F2 51%, #FAF7F2 63%, #F3EFE9 64%, #F3EFE9 71%, transparent 71%, transparent),
+        radial-gradient(circle at 100% 50%, #F3EFE9 5%, #FAF7F2 6%, #FAF7F2 15%, #F3EFE9 16%, #F3EFE9 20%, #FAF7F2 21%, #FAF7F2 30%, #F3EFE9 31%, #F3EFE9 35%, #FAF7F2 36%, #FAF7F2 45%, #F3EFE9 46%, #F3EFE9 49%, transparent 50%, transparent),
+        radial-gradient(circle at 0 50%, #F3EFE9 5%, #FAF7F2 6%, #FAF7F2 15%, #F3EFE9 16%, #F3EFE9 20%, #FAF7F2 21%, #FAF7F2 30%, #F3EFE9 31%, #F3EFE9 35%, #FAF7F2 36%, #FAF7F2 45%, #F3EFE9 46%, #F3EFE9 49%, transparent 50%, transparent);
+      background-size: 160px 80px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.12) rotate(5deg); }
+    }
+    .animate-heart {
+      animation: pulseHeart 3s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #702D16;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-qahwa-cream text-qahwa-roast font-sans antialiased selection:bg-qahwa-roast selection:text-qahwa-cream overflow-x-hidden">
+
+  <!-- Top Navigation Bar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-qahwa-cream/90 backdrop-blur-md border-b border-qahwa-roast/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#home" class="font-serif text-lg sm:text-xl tracking-widest font-bold text-qahwa-roast hover:opacity-80 transition">
+        QAHWA
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center space-x-10 text-sm tracking-[0.18em] font-medium">
+        <a href="#home" data-nav="home" class="nav-link relative py-1 text-qahwa-roast transition hover:opacity-75 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-qahwa-roast after:scale-x-100 after:transition-transform">HOME</a>
+        <a href="#menu" data-nav="menu" class="nav-link relative py-1 text-qahwa-roast/80 transition hover:text-qahwa-roast after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-qahwa-roast after:scale-x-0 after:transition-transform">MENU</a>
+        <a href="#about" data-nav="about" class="nav-link relative py-1 text-qahwa-roast/80 transition hover:text-qahwa-roast after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-qahwa-roast after:scale-x-0 after:transition-transform">ABOUT</a>
+        <a href="#contact" data-nav="contact" class="nav-link relative py-1 text-qahwa-roast/80 transition hover:text-qahwa-roast after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-qahwa-roast after:scale-x-0 after:transition-transform">CONTACT</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="open-cart-btn" type="button" aria-label="Open Order Bag" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-full bg-qahwa-roast text-qahwa-cream text-xs sm:text-sm font-medium tracking-wider hover:bg-qahwa-roastDark transition shadow-sm active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">ORDER</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-qahwa-cream text-qahwa-roast text-xs font-bold">0</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-full text-qahwa-roast hover:bg-qahwa-roast/10 transition">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="hidden md:hidden bg-qahwa-cream border-b border-qahwa-roast/15 px-6 py-4 space-y-3 text-center tracking-[0.18em] text-sm font-medium">
+      <a href="#home" class="mobile-nav-link block py-2 text-qahwa-roast hover:bg-qahwa-roast/5 rounded-xl">HOME</a>
+      <a href="#menu" class="mobile-nav-link block py-2 text-qahwa-roast hover:bg-qahwa-roast/5 rounded-xl">MENU</a>
+      <a href="#about" class="mobile-nav-link block py-2 text-qahwa-roast hover:bg-qahwa-roast/5 rounded-xl">ABOUT</a>
+      <a href="#contact" class="mobile-nav-link block py-2 text-qahwa-roast hover:bg-qahwa-roast/5 rounded-xl">CONTACT</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME SECTION -->
+    <section id="home" class="relative min-h-screen home-wave-pattern pt-24 pb-20 px-6 flex flex-col justify-center items-center overflow-hidden">
+      <svg class="pointer-events-none absolute top-14 sm:top-16 left-0 w-36 sm:w-52 h-auto text-qahwa-roast" viewBox="0 0 200 180" fill="none">
+        <path d="M-10 15 C30 12, 85 -5, 130 5 C155 10, 160 28, 135 30 C105 32, 75 18, 52 22 C42 24, 58 45, 72 62 C82 74, 70 84, 58 72 C44 58, 34 38, 24 42 C14 46, 26 95, 22 135 C20 155, 2 155, 4 132 C7 98, 12 65, -10 55" stroke="#702D16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <svg class="pointer-events-none absolute bottom-0 right-0 w-36 sm:w-52 h-auto text-qahwa-roast" viewBox="0 0 200 180" fill="none">
+        <path d="M210 165 C170 168, 115 185, 70 175 C45 170, 40 152, 65 150 C95 148, 125 162, 148 158 C158 156, 142 135, 128 118 C118 106, 130 96, 142 108 C156 122, 166 142, 176 138 C186 134, 174 85, 178 45 C180 25, 198 25, 196 48 C193 82, 188 115, 210 125" stroke="#702D16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="relative z-10 max-w-4xl w-full mx-auto flex flex-col items-center text-center">
+        <h1 class="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] tracking-[0.06em] text-qahwa-roast font-normal leading-none mb-8 sm:mb-10 select-none">
+          QAHWA
+        </h1>
+
+        <div class="w-full max-w-3xl flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 my-2">
+          <div class="font-serif text-2xl sm:text-3xl md:text-[2.15rem] leading-[1.35] tracking-[0.06em] text-qahwa-roast uppercase text-center">
+            <p>SLOW</p>
+            <p>MOMENTS</p>
+            <p>BIG IDEA</p>
+          </div>
+
+          <div class="w-64 sm:w-72 md:w-80 animate-float-slow">
+            <svg viewBox="0 0 360 320" fill="none" class="w-full h-auto">
+              <path d="M52 95 L72 112" stroke="#702D16" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M35 120 L58 130" stroke="#702D16" stroke-width="2.5" stroke-linecap="round"/>
+              <path class="animate-heart" d="M278 142 C278 130, 293 128, 292 141 C298 131, 312 136, 304 148 C297 158, 282 167, 276 171 C276 164, 278 152, 278 142 Z" stroke="#702D16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M168 48 C172 24, 232 22, 252 46 C260 55, 256 66, 248 68 C222 58, 185 57, 166 64 C162 60, 165 53, 168 48 Z" fill="#FAF7F2" stroke="#702D16" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M167 55 C195 47, 230 48, 255 59" stroke="#702D16" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M166 64 C162 72, 164 82, 168 85 C172 78, 178 75, 188 76 C205 78, 226 83, 238 92 C246 88, 252 78, 248 68" fill="#702D16" stroke="#702D16" stroke-width="2"/>
+              <path d="M168 83 C165 104, 174 128, 196 132 C218 136, 236 118, 240 93" fill="#FAF7F2" stroke="#702D16" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M166 84 C156 82, 152 96, 161 103 C165 106, 169 105, 171 103" fill="#FAF7F2" stroke="#702D16" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M239 95 C248 94, 252 106, 243 113 C239 116, 235 115, 233 113" fill="#FAF7F2" stroke="#702D16" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M189 93 C192 88, 197 89, 198 94" stroke="#702D16" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M214 98 C217 93, 222 94, 223 99" stroke="#702D16" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M203 102 L201 110 L206 111" stroke="#702D16" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M191 115 C194 122, 203 123, 207 117" stroke="#702D16" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M182 128 L178 142 L196 154 L214 143 L215 130" fill="#FAF7F2" stroke="#702D16" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M178 142 L168 152 L188 164 L196 154 L204 165 L224 152 L214 143" fill="#FAF7F2" stroke="#702D16" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M144 138 L156 138 L156 174 L228 174 L228 140 L240 142 L242 292 L104 292 L114 176 L144 174 Z" fill="#702D16" stroke="#702D16" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M132 254 L174 254" stroke="#FAF7F2" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M144 138 C108 144, 72 172, 54 202 C44 218, 52 238, 72 242 C86 244, 98 236, 104 224" fill="#FAF7F2" stroke="#702D16" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M74 208 C88 190, 114 174, 134 170" stroke="#702D16" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M84 196 C94 202, 102 214, 100 226" stroke="#702D16" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M126 168 C138 164, 152 170, 150 182 C148 190, 136 192, 128 188" fill="#FAF7F2" stroke="#702D16" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M240 142 C272 162, 294 204, 298 242 C300 264, 286 282, 266 282" fill="#FAF7F2" stroke="#702D16" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M242 188 C254 206, 264 226, 268 244" stroke="#702D16" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M262 234 C274 230, 288 232, 296 240" stroke="#702D16" stroke-width="2.4" stroke-linecap="round"/>
+              <g transform="rotate(-18 165 215)">
+                <path d="M134 186 L186 186 L192 238 C192 244, 184 248, 160 248 C136 248, 128 244, 128 238 Z" fill="#FAF7F2" stroke="#702D16" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M186 186 L198 182 L188 198" fill="#FAF7F2" stroke="#702D16" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M132 194 C114 194, 114 230, 130 230" stroke="#702D16" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <path d="M196 205 C208 214, 214 228, 215 244" stroke="#FAF7F2" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M196 205 C208 214, 214 228, 215 244" stroke="#702D16" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M192 246 C192 276, 206 290, 228 290 C250 290, 264 276, 264 246 Z" fill="#FAF7F2" stroke="#702D16" stroke-width="2.5" stroke-linejoin="round"/>
+              <ellipse cx="228" cy="246" rx="36" ry="11" fill="#702D16" stroke="#702D16" stroke-width="2.2"/>
+              <path d="M214 247 C222 251, 236 251, 244 246" stroke="#FAF7F2" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M263 252 C278 252, 278 274, 261 274" stroke="#702D16" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M264 248 C276 248, 282 256, 276 264 C282 268, 278 278, 268 278 C272 284, 262 290, 252 284" fill="#FAF7F2" stroke="#702D16" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="62" y1="292" x2="288" y2="292" stroke="#702D16" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="mt-8 sm:mt-10">
+          <a href="#menu" class="group inline-flex items-center gap-4 px-8 sm:px-10 py-4 rounded-xl bg-qahwa-roast text-qahwa-cream font-serif text-sm sm:text-base tracking-[0.14em] uppercase shadow-md hover:bg-qahwa-roastDark hover:shadow-lg transition-all duration-300 active:scale-95">
+            <span>EXPLORE MENU</span>
+            <svg class="w-6 h-5 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 28 20" fill="none">
+              <path d="M1 10H23M23 10L15 2M23 10L15 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COFFEE MENU SECTION -->
+    <section id="menu" class="bg-qahwa-roast text-qahwa-cream py-20 sm:py-28 px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-14 sm:mb-16">
+          <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl tracking-[0.06em] uppercase font-normal">
+            COFFEE MENU
+          </h2>
+          <p class="mt-3 text-qahwa-beige/80 text-sm sm:text-base tracking-wide">
+            Tap any drink to customize temperature, milk & sweetness, or add directly to your order.
+          </p>
+        </div>
+
+        <div id="menu-list" class="space-y-10 sm:space-y-12"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT QAHWA SECTION -->
+    <section id="about" class="relative bg-qahwa-beige text-[#1A1412] py-20 sm:py-28 px-6 overflow-hidden">
+      <div class="max-w-4xl mx-auto relative">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-6 mb-14 sm:mb-20">
+          <div class="w-36 sm:w-44 shrink-0">
+            <svg viewBox="0 0 200 130" fill="none" class="w-full h-auto">
+              <ellipse cx="95" cy="112" rx="70" ry="10" fill="#DFD1C3"/>
+              <g transform="rotate(-32 95 45)">
+                <ellipse cx="95" cy="45" rx="34" ry="21" fill="#D5BC9F" stroke="#9B8168" stroke-width="2"/>
+                <path d="M64 45 C80 39, 110 51, 126 45" stroke="#8A6F56" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <g transform="rotate(-25 46 65)">
+                <ellipse cx="46" cy="65" rx="33" ry="20" fill="#DEC7AC" stroke="#9B8168" stroke-width="2"/>
+                <path d="M16 65 C32 59, 60 71, 76 65" stroke="#8A6F56" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <g transform="rotate(14 146 68)">
+                <ellipse cx="146" cy="68" rx="34" ry="20" fill="#D9C1A5" stroke="#9B8168" stroke-width="2"/>
+                <path d="M115 68 C131 62, 161 74, 177 68" stroke="#8A6F56" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <g transform="rotate(-34 95 88)">
+                <ellipse cx="95" cy="88" rx="35" ry="21" fill="#DFC8AD" stroke="#9B8168" stroke-width="2"/>
+                <path d="M63 88 C79 82, 111 94, 127 88" stroke="#8A6F56" stroke-width="2.3" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="text-center">
+            <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl tracking-[0.05em] text-[#110E0C] leading-[1.15]">
+              <span class="block">ABOUT</span>
+              <span class="block mt-1">QAHWA</span>
+            </h2>
+          </div>
+
+          <div class="w-28 sm:w-32 shrink-0">
+            <svg viewBox="0 0 140 160" fill="none" class="w-full h-auto">
+              <path d="M36 18 L18 142 L26 144 L44 20 Z" fill="#A67458" stroke="#855840" stroke-width="1.5"/>
+              <path d="M36 16 L104 12 L122 146 L112 148 L108 124 L52 128 L55 152 L45 153 Z" fill="#C48F70" stroke="#8C5D43" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M46 26 L96 23 L106 114 L52 118 Z" fill="#8C837E" stroke="#756C67" stroke-width="1.5"/>
+              <text x="53" y="54" fill="#FAF7F2" font-family="Georgia, serif" font-style="italic" font-size="17" transform="rotate(-4 53 54)">Open</text>
+              <path d="M68 82 L84 81 C84 90, 81 94, 76 94 C71 94, 68 90, 68 82 Z" stroke="#FAF7F2" stroke-width="1.5"/>
+              <path d="M64 95 L89 94" stroke="#FAF7F2" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="max-w-2xl mx-auto space-y-12 sm:space-y-14">
+          <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-10">
+            <div class="w-16 h-16 flex items-center justify-center shrink-0">
+              <svg class="w-14 h-14 text-[#1A1412]" viewBox="0 0 64 64" fill="none">
+                <path d="M31 24 C29 12, 13 11, 15 26 C17 38, 31 48, 36 53 M31 24 C34 11, 49 8, 48 24 C47 38, 33 50, 24 58" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="text-center flex-1">
+              <h3 class="font-serif font-bold text-lg sm:text-xl text-[#110E0C] mb-1.5">Our Story</h3>
+              <p class="font-serif font-bold text-sm sm:text-base text-[#1F1A17] leading-relaxed">
+                Qahwa began with a simple love for coffee<br class="hidden sm:inline">
+                and the little moments that matter
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-10">
+            <div class="w-16 h-16 flex items-center justify-center shrink-0">
+              <svg class="w-16 h-14 text-[#5A594B]" viewBox="0 0 72 60" fill="none">
+                <circle cx="19" cy="19" r="6.5" stroke="currentColor" stroke-width="2"/>
+                <path d="M9 48 V35 C9 30, 13 28, 19 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="53" cy="19" r="6.5" stroke="currentColor" stroke-width="2"/>
+                <path d="M63 48 V35 C63 30, 59 28, 53 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="36" cy="16" r="7.5" stroke="currentColor" stroke-width="2"/>
+                <path d="M24 50 V34 C24 29, 29 26, 36 26 C43 26, 48 29, 48 34 V50 H24 Z" fill="#EFE4DA" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="text-center flex-1">
+              <h3 class="font-serif font-bold text-lg sm:text-xl text-[#110E0C] mb-1.5">Who We Are ?</h3>
+              <p class="font-serif font-bold text-sm sm:text-base text-[#1F1A17] leading-relaxed">
+                We're a small coffee concept passionate about quality,<br class="hidden sm:inline">
+                aesthetics and meaningful experiences.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-10">
+            <div class="w-16 h-16 flex items-center justify-center shrink-0">
+              <svg class="w-14 h-14 text-[#47413D]" viewBox="0 0 64 64" fill="none">
+                <path d="M42 12 C42 20, 44 22, 52 22 C44 22, 42 24, 42 32 C42 24, 40 22, 32 22 C40 22, 42 20, 42 12 Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M18 24 C18 28, 19 29, 23 29 C19 29, 18 30, 18 34 C18 30, 17 29, 13 29 C17 29, 18 28, 18 24 Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M27 38 C27 44, 28.5 45.5, 34.5 45.5 C28.5 45.5, 27 47, 27 53 C27 47, 25.5 45.5, 19.5 45.5 C25.5 45.5, 27 44, 27 38 Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="text-center flex-1">
+              <h3 class="font-serif font-bold text-lg sm:text-xl text-[#110E0C] mb-1.5">Our Promise</h3>
+              <div class="font-serif font-bold text-sm sm:text-base text-[#1F1A17] leading-relaxed space-y-0.5">
+                <p>Good coffee.</p>
+                <p>Warm hearts.</p>
+                <p>Qahwa moments</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-10">
+            <div class="w-16 h-16 flex items-center justify-center shrink-0">
+              <svg class="w-12 h-14 text-[#110E0C]" viewBox="0 0 48 60" fill="none">
+                <path d="M24 4 C13.5 4, 5 12.5, 5 23 C5 36.5, 24 54, 24 54 C24 54, 43 36.5, 43 23 C43 12.5, 34.5 4, 24 4 Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+                <circle cx="24" cy="22" r="6.5" stroke="currentColor" stroke-width="2.8"/>
+              </svg>
+            </div>
+            <div class="text-center flex-1">
+              <h3 class="font-serif font-bold text-lg sm:text-xl text-[#110E0C] mb-1.5">Find us</h3>
+              <div class="font-serif font-bold text-sm sm:text-base text-[#1F1A17] leading-relaxed space-y-0.5">
+                <p>You can find us at events</p>
+                <p>pop-ups</p>
+                <p>cafe in the Muscat</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-16 sm:mt-20 flex justify-center sm:justify-end">
+          <div class="inline-flex items-end gap-2 transform -rotate-2 text-center">
+            <div class="font-serif font-bold text-sm sm:text-base text-[#110E0C] leading-snug">
+              <p>Thank you for being here and</p>
+              <p>supporting</p>
+              <p class="mt-3 tracking-wider">QAHWA</p>
+            </div>
+            <svg class="w-10 h-12 text-[#3B332E] -mb-2" viewBox="0 0 64 64" fill="none">
+              <path d="M31 24 C29 12, 13 11, 15 26 C17 38, 31 48, 36 53 M31 24 C34 11, 49 8, 48 24 C47 38, 33 50, 24 58" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT US SECTION -->
+    <section id="contact" class="relative bg-qahwa-roast text-qahwa-cream py-20 sm:py-28 px-6 overflow-hidden">
+      <svg class="pointer-events-none absolute top-0 right-0 w-36 sm:w-48 h-auto" viewBox="0 0 180 150" fill="none">
+        <path d="M22 10 C20 35, 18 65, 22 92" stroke="#F3B7B8" stroke-width="14" stroke-linecap="round"/>
+        <path d="M52 46 C48 64, 44 80, 42 94" stroke="#F3B7B8" stroke-width="9" stroke-linecap="round"/>
+        <path d="M126 16 C106 44, 86 74, 72 98" stroke="#F3B7B8" stroke-width="15" stroke-linecap="round"/>
+        <path d="M120 96 C108 104, 98 112, 88 118" stroke="#F3B7B8" stroke-width="9" stroke-linecap="round"/>
+        <path d="M170 112 C142 120, 114 128, 90 134" stroke="#F3B7B8" stroke-width="11" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="pointer-events-none absolute bottom-0 left-0 w-44 sm:w-64 h-auto" viewBox="0 0 240 180" fill="none">
+        <path d="M0 10 C28 24, 42 54, 40 84 C38 112, 62 124, 92 124 C122 124, 134 146, 146 160 C166 162, 198 164, 214 180 L0 180 Z" fill="#F3B7B8"/>
+        <path d="M0 24 C22 36, 32 62, 30 88 C28 114, 52 132, 84 132 C112 132, 124 152, 136 166 C158 168, 184 170, 198 180" stroke="#F9D6D7" stroke-width="2" fill="none"/>
+      </svg>
+
+      <div class="relative z-10 max-w-4xl mx-auto">
+        <div class="mb-12 sm:mb-14">
+          <h2 class="font-serif text-5xl sm:text-6xl font-normal tracking-tight text-qahwa-cream lowercase">
+            contact us :
+          </h2>
+          <p class="mt-2 font-serif font-bold text-lg sm:text-xl text-qahwa-cream">
+            we would love to hear from you!
+          </p>
+          <p class="mt-1 font-serif font-bold text-base sm:text-lg tracking-wider uppercase text-qahwa-cream/95">
+            GET IN TOUCH WITH US
+          </p>
+        </div>
+
+        <form id="contact-form" novalidate class="max-w-2xl space-y-7">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10">
+            <div>
+              <label for="first-name" class="block text-sm sm:text-base tracking-wider uppercase text-qahwa-cream mb-2.5">
+                FIRST NAME*
+              </label>
+              <input
+                type="text"
+                id="first-name"
+                name="firstName"
+                required
+                placeholder="e.g. Tariq"
+                class="w-full h-14 px-6 rounded-full bg-qahwa-beige text-qahwa-roast placeholder:text-qahwa-roast/40 font-medium focus:outline-none focus:ring-4 focus:ring-qahwa-blush/60 transition"
+              />
+              <p class="error-msg hidden mt-1.5 text-xs text-qahwa-blush font-medium pl-4">Please enter your first name.</p>
+            </div>
+
+            <div>
+              <label for="last-name" class="block text-sm sm:text-base tracking-wider uppercase text-qahwa-cream mb-2.5">
+                LAST NAME*
+              </label>
+              <input
+                type="text"
+                id="last-name"
+                name="lastName"
+                required
+                placeholder="e.g. Al-Harthy"
+                class="w-full h-14 px-6 rounded-full bg-qahwa-beige text-qahwa-roast placeholder:text-qahwa-roast/40 font-medium focus:outline-none focus:ring-4 focus:ring-qahwa-blush/60 transition"
+              />
+              <p class="error-msg hidden mt-1.5 text-xs text-qahwa-blush font-medium pl-4">Please enter your last name.</p>
+            </div>
+          </div>
+
+          <div class="max-w-xl">
+            <label for="email" class="block text-sm sm:text-base tracking-wider uppercase text-qahwa-cream mb-2.5">
+              EMAIL*
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="you@example.com"
+              class="w-full h-14 px-6 rounded-full bg-qahwa-beige text-qahwa-roast placeholder:text-qahwa-roast/40 font-medium focus:outline-none focus:ring-4 focus:ring-qahwa-blush/60 transition"
+            />
+            <p class="error-msg hidden mt-1.5 text-xs text-qahwa-blush font-medium pl-4">Please enter a valid email address.</p>
+          </div>
+
+          <div class="max-w-xl">
+            <label for="message" class="block text-sm sm:text-base tracking-wider uppercase text-qahwa-cream mb-2.5">
+              YOUR MESSAGE*
+            </label>
+            <input
+              type="text"
+              id="message"
+              name="message"
+              required
+              placeholder="Tell us about an event, pop-up, or coffee inquiry..."
+              class="w-full h-14 px-6 rounded-full bg-qahwa-beige text-qahwa-roast placeholder:text-qahwa-roast/40 font-medium focus:outline-none focus:ring-4 focus:ring-qahwa-blush/60 transition"
+            />
+            <p class="error-msg hidden mt-1.5 text-xs text-qahwa-blush font-medium pl-4">Please write a brief message.</p>
+          </div>
+
+          <div class="pt-3 flex justify-center sm:justify-start sm:pl-20">
+            <button
+              type="submit"
+              class="px-9 py-4 rounded-full bg-qahwa-beige text-qahwa-roast font-serif font-bold text-base sm:text-lg tracking-wider uppercase shadow-md hover:bg-qahwa-cream hover:scale-[1.02] active:scale-95 transition-all duration-200"
+            >
+              SEND MESSAGE
+            </button>
+          </div>
+        </form>
+
+        <div id="contact-success" class="hidden max-w-xl bg-qahwa-beige text-qahwa-roast rounded-3xl p-8 sm:p-10 shadow-xl border-2 border-qahwa-blush">
+          <div class="w-12 h-12 rounded-full bg-qahwa-roast text-qahwa-cream flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-bold mb-2">Shukran, <span id="sender-name-display">Friend</span>!</h3>
+          <p class="text-qahwa-roast/85 leading-relaxed mb-6">
+            Your message has been received by the QAHWA team in Muscat. We appreciate you taking a slow moment to connect with us and will reply soon.
+          </p>
+          <button id="reset-contact-btn" type="button" class="px-6 py-2.5 rounded-full bg-qahwa-roast text-qahwa-cream text-sm font-medium tracking-wider uppercase hover:bg-qahwa-roastDark transition">
+            Send Another Message
+          </button>
+        </div>
+
+        <div class="mt-14 sm:mt-8 flex justify-center sm:justify-end text-center sm:text-right">
+          <div class="space-y-1.5 text-sm sm:text-base font-medium text-qahwa-cream/95 tracking-wide">
+            <p>Email: <a href="mailto:qahwa@GMAIL.com" class="underline decoration-qahwa-blush/60 hover:text-qahwa-blush transition">qahwa@GMAIL.com</a></p>
+            <p>Location: Muscat, Oman</p>
+            <p>Instagram: <a href="#contact" class="underline decoration-qahwa-blush/60 hover:text-qahwa-blush transition">@qahwa.coffee</a></p>
+            <p>Working Hours: 8:00 AM - 10:00 PM</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-qahwa-roastDark text-qahwa-beige/70 py-6 px-6 text-center text-xs tracking-widest uppercase border-t border-qahwa-cream/10">
+    © 2026 QAHWA — Slow Moments, Big Idea · Muscat, Oman
+  </footer>
+
+  <!-- Drink Customization Modal -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="bg-qahwa-cream text-qahwa-roast rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button id="close-customize-btn" type="button" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-qahwa-roast/10 flex items-center justify-center text-qahwa-roast hover:bg-qahwa-roast hover:text-qahwa-cream transition">
+        ✕
+      </button>
+
+      <div class="flex items-center gap-4 mb-6">
+        <img id="modal-drink-img" src="" alt="" class="w-20 h-20 rounded-2xl object-cover shadow-md border border-qahwa-roast/15" />
+        <div>
+          <h3 id="modal-drink-name" class="font-serif text-2xl font-bold tracking-wide">LATTE</h3>
+          <p id="modal-drink-price" class="text-qahwa-roast/80 font-medium mt-0.5">1.200 OMR</p>
+        </div>
+      </div>
+
+      <div class="space-y-5 text-sm">
+        <div>
+          <span class="block font-bold uppercase tracking-wider text-xs mb-2">Temperature</span>
+          <div class="grid grid-cols-2 gap-2.5" id="opt-temp">
+            <button type="button" data-val="Hot" class="opt-btn py-2.5 px-4 rounded-full border-2 border-qahwa-roast bg-qahwa-roast text-qahwa-cream font-medium transition">Hot</button>
+            <button type="button" data-val="Iced" class="opt-btn py-2.5 px-4 rounded-full border-2 border-qahwa-roast/25 text-qahwa-roast font-medium hover:border-qahwa-roast transition">Iced</button>
+          </div>
+        </div>
+
+        <div id="milk-section">
+          <span class="block font-bold uppercase tracking-wider text-xs mb-2">Milk Preference</span>
+          <div class="grid grid-cols-3 gap-2" id="opt-milk">
+            <button type="button" data-val="Whole Milk" class="opt-btn py-2 px-3 rounded-full border-2 border-qahwa-roast bg-qahwa-roast text-qahwa-cream text-xs font-medium transition">Whole</button>
+            <button type="button" data-val="Oat Milk" class="opt-btn py-2 px-3 rounded-full border-2 border-qahwa-roast/25 text-qahwa-roast text-xs font-medium hover:border-qahwa-roast transition">Oat</button>
+            <button type="button" data-val="Almond Milk" class="opt-btn py-2 px-3 rounded-full border-2 border-qahwa-roast/25 text-qahwa-roast text-xs font-medium hover:border-qahwa-roast transition">Almond</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="block font-bold uppercase tracking-wider text-xs mb-2">Sweetness</span>
+          <div class="grid grid-cols-3 gap-2" id="opt-sugar">
+            <button type="button" data-val="No Sugar" class="opt-btn py-2 px-3 rounded-full border-2 border-qahwa-roast bg-qahwa-roast text-qahwa-cream text-xs font-medium transition">No Sugar</button>
+            <button type="button" data-val="Less Sweet" class="opt-btn py-2 px-3 rounded-full border-2 border-qahwa-roast/25 text-qahwa-roast text-xs font-medium hover:border-qahwa-roast transition">Less Sweet</button>
+            <button type="button" data-val="Regular" class="opt-btn py-2 px-3 rounded-full border-2 border-qahwa-roast/25 text-qahwa-roast text-xs font-medium hover:border-qahwa-roast transition">Regular</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="confirm-add-btn" type="button" class="mt-7 w-full py-3.5 rounded-full bg-qahwa-roast text-qahwa-cream font-serif font-bold tracking-wider uppercase hover:bg-qahwa-roastDark transition shadow-md active:scale-95">
+        Add to Order
+      </button>
+    </div>
+  </div>
+
+  <!-- Slide-Out Order Drawer -->
+  <div id="cart-drawer-overlay" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs transition-opacity">
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-qahwa-cream text-qahwa-roast shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300">
+      <div class="p-6 border-b border-qahwa-roast/15 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl font-bold">Your Qahwa Order</h3>
+          <p class="text-xs text-qahwa-roast/70 mt-0.5">Muscat Cafe & Pop-up Pickup</p>
+        </div>
+        <button id="close-cart-btn" type="button" aria-label="Close Order Drawer" class="w-9 h-9 rounded-full bg-qahwa-roast/10 flex items-center justify-center hover:bg-qahwa-roast hover:text-qahwa-cream transition">
+          ✕
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+      <div id="order-confirmed-view" class="hidden flex-1 p-8 flex flex-col items-center justify-center text-center">
+        <div class="w-16 h-16 rounded-full bg-qahwa-roast text-qahwa-cream flex items-center justify-center mb-4 shadow-md">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h4 class="font-serif text-2xl font-bold mb-2">Order Sent to Barista!</h4>
+        <p class="text-sm text-qahwa-roast/80 leading-relaxed mb-2">
+          Order <span id="order-number" class="font-bold">#QH-204</span> is being freshly crafted.
+        </p>
+        <p class="text-xs text-qahwa-roast/65 mb-6">
+          Ready for pickup in ~8 minutes at Qahwa Muscat.
+        </p>
+        <button id="new-order-btn" type="button" class="px-7 py-3 rounded-full bg-qahwa-roast text-qahwa-cream text-xs font-bold tracking-widest uppercase hover:bg-qahwa-roastDark transition">
+          Start New Order
+        </button>
+      </div>
+
+      <div id="cart-footer" class="p-6 bg-qahwa-beige border-t border-qahwa-roast/15">
+        <div class="flex items-center justify-between text-base font-bold mb-4">
+          <span>Total</span>
+          <span id="cart-total" class="font-serif text-xl">0.000 OMR</span>
+        </div>
+        <button id="place-order-btn" type="button" disabled class="w-full py-3.5 rounded-full bg-qahwa-roast text-qahwa-cream font-serif font-bold tracking-wider uppercase shadow-md hover:bg-qahwa-roastDark disabled:opacity-40 disabled:cursor-not-allowed transition active:scale-95">
+          Place Pickup Order
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-qahwa-beige text-qahwa-roast border border-qahwa-roast/20 shadow-xl text-sm font-medium opacity-0 pointer-events-none transition-all duration-300">
+    Added to order!
+  </div>
+
+  <script>
+    const MENU_ITEMS = [
+      {
+        id: 'espresso',
+        name: 'ESPRESSO',
+        price: 0.800,
+        priceLabel: '0.800 OMR',
+        hasMilk: false,
+        defaultTemp: 'Hot',
+        description: 'Rich, velvety single-origin double shot with golden crema.',
+        image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'americano',
+        name: 'AMERICANO',
+        price: 1.000,
+        priceLabel: '1 OMR',
+        hasMilk: false,
+        defaultTemp: 'Hot',
+        description: 'Smooth espresso lengthened with purified hot or chilled water.',
+        image: 'https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'latte',
+        name: 'LATTE',
+        price: 1.200,
+        priceLabel: '1.200 OMR',
+        hasMilk: true,
+        defaultTemp: 'Hot',
+        description: 'Silky micro-foamed milk poured gently over signature espresso.',
+        image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'v60',
+        name: 'V60',
+        price: 2.200,
+        priceLabel: '2.200 OMR',
+        hasMilk: false,
+        defaultTemp: 'Hot',
+        description: 'Hand-poured filter brew highlighting delicate floral & fruity notes.',
+        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'matcha',
+        name: 'MATCHA',
+        price: 2.500,
+        priceLabel: '2.500 OMR',
+        hasMilk: true,
+        defaultTemp: 'Iced',
+        description: 'Ceremonial-grade Uji matcha whisked with creamy milk.',
+        image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=500&q=80'
+      }
+    ];
+
+    let cart = [];
+    let selectedDrink = null;
+    let customOptions = {
+      temp: 'Hot',
+      milk: 'Whole Milk',
+      sugar: 'No Sugar'
+    };
+
+    function formatOMR(val) {
+      return `${val.toFixed(3)} OMR`;
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menu-list');
+      container.innerHTML = MENU_ITEMS.map(item => `
+        <div class="group flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-10 p-4 sm:p-5 rounded-3xl hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-qahwa-cream/15">
+          <div onclick="openCustomizeModal('${item.id}')" class="cursor-pointer w-44 h-44 sm:w-48 sm:h-48 shrink-0 overflow-hidden rounded-xl shadow-lg bg-qahwa-roastDark">
+            <img
+              src="${item.image}"
+              alt="${item.name}"
+              onerror="this.src='https://placehold.co/400x400/56210F/FAF7F2?text=${item.name}'"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+
+          <div class="flex-1 flex flex-col items-center text-center">
+            <button type="button" onclick="openCustomizeModal('${item.id}')" class="font-serif text-2xl sm:text-3xl tracking-[0.06em] uppercase text-qahwa-cream hover:text-qahwa-blush transition">
+              ${item.name}
+            </button>
+            <p class="font-serif text-xl sm:text-2xl text-qahwa-cream/95 mt-1.5">
+              ${item.priceLabel}
+            </p>
+            <p class="text-xs sm:text-sm text-qahwa-beige/75 max-w-xs mt-2">
+              ${item.description}
+            </p>
+
+            <div class="mt-4 flex items-center gap-3">
+              <button
+                type="button"
+                onclick="openCustomizeModal('${item.id}')"
+                class="px-4 py-2 rounded-full border border-qahwa-cream/40 text-qahwa-cream text-xs tracking-wider uppercase hover:bg-qahwa-cream/10 transition"
+              >
+                Customize
+              </button>
+              <button
+                type="button"
+                onclick="quickAdd('${item.id}')"
+                class="px-5 py-2 rounded-full bg-qahwa-beige text-qahwa-roast text-xs font-bold tracking-wider uppercase hover:bg-qahwa-cream transition shadow-sm active:scale-95"
+              >
+                + Add to Order
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function quickAdd(drinkId) {
+      const drink = MENU_ITEMS.find(d => d.id === drinkId);
+      if (!drink) return;
+      const details = drink.hasMilk
+        ? `${drink.defaultTemp} · Whole Milk · No Sugar`
+        : `${drink.defaultTemp} · No Sugar`;
+      addToCart(drink, details);
+    }
+
+    function openCustomizeModal(drinkId) {
+      selectedDrink = MENU_ITEMS.find(d => d.id === drinkId);
+      if (!selectedDrink) return;
+
+      document.getElementById('modal-drink-img').src = selectedDrink.image;
+      document.getElementById('modal-drink-name').textContent = selectedDrink.name;
+      document.getElementById('modal-drink-price').textContent = selectedDrink.priceLabel;
+
+      customOptions = {
+        temp: selectedDrink.defaultTemp,
+        milk: 'Whole Milk',
+        sugar: 'No Sugar'
+      };
+
+      document.getElementById('milk-section').style.display = selectedDrink.hasMilk ? 'block' : 'none';
+      syncOptionButtons('opt-temp', customOptions.temp);
+      syncOptionButtons('opt-milk', customOptions.milk);
+      syncOptionButtons('opt-sugar', customOptions.sugar);
+
+      const modal = document.getElementById('customize-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById('customize-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function syncOptionButtons(groupId, activeVal) {
+      const buttons = document.querySelectorAll(`#${groupId} .opt-btn`);
+      buttons.forEach(btn => {
+        if (btn.dataset.val === activeVal) {
+          btn.classList.add('bg-qahwa-roast', 'text-qahwa-cream', 'border-qahwa-roast');
+          btn.classList.remove('border-qahwa-roast/25', 'text-qahwa-roast');
+        } else {
+          btn.classList.remove('bg-qahwa-roast', 'text-qahwa-cream', 'border-qahwa-roast');
+          btn.classList.add('border-qahwa-roast/25', 'text-qahwa-roast');
+        }
+      });
+    }
+
+    ['opt-temp', 'opt-milk', 'opt-sugar'].forEach(groupId => {
+      document.getElementById(groupId).addEventListener('click', (e) => {
+        const btn = e.target.closest('.opt-btn');
+        if (!btn) return;
+        const val = btn.dataset.val;
+        if (groupId === 'opt-temp') customOptions.temp = val;
+        if (groupId === 'opt-milk') customOptions.milk = val;
+        if (groupId === 'opt-sugar') customOptions.sugar = val;
+        syncOptionButtons(groupId, val);
+      });
+    });
+
+    document.getElementById('confirm-add-btn').addEventListener('click', () => {
+      if (!selectedDrink) return;
+      const details = selectedDrink.hasMilk
+        ? `${customOptions.temp} · ${customOptions.milk} · ${customOptions.sugar}`
+        : `${customOptions.temp} · ${customOptions.sugar}`;
+      addToCart(selectedDrink, details);
+      closeCustomizeModal();
+    });
+
+    function addToCart(drink, details) {
+      const key = `${drink.id}-${details}`;
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          id: drink.id,
+          name: drink.name,
+          price: drink.price,
+          image: drink.image,
+          details,
+          qty: 1
+        });
+      }
+      updateCartUI();
+      showToast(`Added ${drink.name} to your order`);
+    }
+
+    function changeQty(key, delta) {
+      const index = cart.findIndex(item => item.key === key);
+      if (index === -1) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-total').textContent = formatOMR(totalPrice);
+      document.getElementById('place-order-btn').disabled = totalItems === 0;
+
+      const container = document.getElementById('cart-items-container');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-qahwa-roast/60">
+            <svg class="w-12 h-12 mb-3 opacity-50" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <p class="font-serif text-lg">Your order bag is empty</p>
+            <p class="text-xs mt-1">Explore the menu to add specialty drinks.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-qahwa-beige/60 border border-qahwa-roast/10">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-serif font-bold text-sm truncate">${item.name}</h4>
+            <p class="text-xs text-qahwa-roast/70 truncate mt-0.5">${item.details}</p>
+            <p class="text-xs font-bold mt-1">${formatOMR(item.price * item.qty)}</p>
+          </div>
+          <div class="flex items-center gap-2 bg-qahwa-cream rounded-full px-2 py-1 border border-qahwa-roast/15">
+            <button type="button" onclick="changeQty('${item.key}', -1)" class="w-6 h-6 rounded-full flex items-center justify-center font-bold hover:bg-qahwa-roast hover:text-qahwa-cream transition">−</button>
+            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+            <button type="button" onclick="changeQty('${item.key}', 1)" class="w-6 h-6 rounded-full flex items-center justify-center font-bold hover:bg-qahwa-roast hover:text-qahwa-cream transition">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCartDrawer() {
+      const overlay = document.getElementById('cart-drawer-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCartDrawer() {
+      const overlay = document.getElementById('cart-drawer-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 300);
+    }
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+    document.getElementById('close-customize-btn').addEventListener('click', closeCustomizeModal);
+
+    document.getElementById('cart-drawer-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'cart-drawer-overlay') closeCartDrawer();
+    });
+    document.getElementById('customize-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'customize-modal') closeCustomizeModal();
+    });
+
+    document.getElementById('place-order-btn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      const randomNum = Math.floor(100 + Math.random() * 900);
+      document.getElementById('order-number').textContent = `#QH-${randomNum}`;
+      document.getElementById('cart-items-container').classList.add('hidden');
+      document.getElementById('cart-footer').classList.add('hidden');
+      document.getElementById('order-confirmed-view').classList.remove('hidden');
+      cart = [];
+      updateCartUI();
+    });
+
+    document.getElementById('new-order-btn').addEventListener('click', () => {
+      document.getElementById('order-confirmed-view').classList.add('hidden');
+      document.getElementById('cart-items-container').classList.remove('hidden');
+      document.getElementById('cart-footer').classList.remove('hidden');
+      closeCartDrawer();
+    });
+
+    const contactForm = document.getElementById('contact-form');
+    const contactSuccess = document.getElementById('contact-success');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let isValid = true;
+
+      const firstName = document.getElementById('first-name');
+      const lastName = document.getElementById('last-name');
+      const email = document.getElementById('email');
+      const message = document.getElementById('message');
+
+      const fields = [
+        { input: firstName, valid: firstName.value.trim().length > 0 },
+        { input: lastName, valid: lastName.value.trim().length > 0 },
+        { input: email, valid: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) },
+        { input: message, valid: message.value.trim().length > 0 }
+      ];
+
+      fields.forEach(({ input, valid }) => {
+        const errText = input.parentElement.querySelector('.error-msg');
+        if (!valid) {
+          isValid = false;
+          input.classList.add('ring-4', 'ring-qahwa-blush');
+          errText.classList.remove('hidden');
+        } else {
+          input.classList.remove('ring-4', 'ring-qahwa-blush');
+          errText.classList.add('hidden');
+        }
+      });
+
+      if (isValid) {
+        document.getElementById('sender-name-display').textContent = firstName.value.trim();
+        contactForm.classList.add('hidden');
+        contactSuccess.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('reset-contact-btn').addEventListener('click', () => {
+      contactForm.reset();
+      contactSuccess.classList.add('hidden');
+      contactForm.classList.remove('hidden');
+    });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    const sections = ['home', 'menu', 'about', 'contact'];
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 180;
+      let current = 'home';
+      sections.forEach(secId => {
+        const el = document.getElementById(secId);
+        if (el && el.offsetTop <= scrollPos) {
+          current = secId;
+        }
+      });
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.dataset.nav === current) {
+          link.classList.add('text-qahwa-roast', 'after:scale-x-100');
+          link.classList.remove('text-qahwa-roast/80', 'after:scale-x-0');
+        } else {
+          link.classList.remove('text-qahwa-roast', 'after:scale-x-100');
+          link.classList.add('text-qahwa-roast/80', 'after:scale-x-0');
+        }
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenu();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
